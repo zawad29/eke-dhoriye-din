@@ -11,16 +11,11 @@ const addPost = (requestConfig) => {
 };
 
 const updatePost = (requestConfig) => {
-  const updatePost = {
+  const updatedPost = {
     ...requestConfig.data,
   };
-  mockData = mockData.map((x) => {
-    if (x.id === updatePost.id) {
-      x = updatePost;
-    }
-    return x;
-  });
-  return Promise.resolve(updatePost);
+  mockData = mockData.map((x) => (x.id === updatedPost.id ? updatedPost : x));
+  return Promise.resolve(updatedPost);
 };
 
 const filterPost = (requestConfig) => {
